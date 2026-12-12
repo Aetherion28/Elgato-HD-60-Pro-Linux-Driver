@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-module:
+    name: Build mz0380 kernel module
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install kernel headers
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q "linux-headers-$(uname -r)" build-essential
+
+      - name: Build module with W=1
+        run: |
+          make W=1
+          modinfo mz0380.ko | grep -E '^(filename|version|description|license):'
+
+  hd60-studio:
+    name: Build hd60-studio (Rust)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Check hd60-studio
+        working-directory: tools/hd60-studio
+        run: cargo check --locked

@@ -1,0 +1,12 @@
+[package]
+name = "hd60-studio"
+version = "0.5.0"
+edition = "2021"
+description = "Lightweight Linux companion app for the Elgato Game Capture HD60 Pro (mz0380)"
+license = "GPL-2.0-or-later"
+
+[dependencies]
+chrono = "0.4"
+eframe = "0.36"
+libc = "0.2"
+png = "0.18"
